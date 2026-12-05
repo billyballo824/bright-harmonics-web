@@ -1,45 +1,57 @@
 # Deployment — brightharmonics.com
 
-Everything is prepared; two things need a human with account access:
-
-1. Netlify needs to be connected to the GitHub repository (one click, authenticated as the repo owner).
-2. Namecheap needs two DNS records changed.
-
-The rest of the DNS stays untouched so `management@brightharmonics.com` keeps working.
+Hosting: **GitHub Pages** (free, HTTPS, no cookies, no build minutes).
+Repository: `https://github.com/billyballo824/bright-harmonics-web`.
+Deployment is automatic: every push to `master` publishes `dist/` via
+`.github/workflows/pages.yml`.
 
 ---
 
-## 1. Netlify (hosting)
+## 1. One-time setup
 
-The site is static. Repository: `https://github.com/billyballo824/bright-harmonics-web` (private).
+### Make the repository public
 
-1. Go to <https://app.netlify.com/start> and sign in **with GitHub**.
-2. Choose **Import an existing project → GitHub**, authorise Netlify if asked, pick
-   `bright-harmonics-web`.
-3. Settings:
-   - **Build command:** leave empty
-   - **Publish directory:** `dist`
-   - Branch: `master`
-4. **Deploy site.**
+GitHub Pages on a free plan requires a public repository.
 
-`netlify.toml` in the repository already sets the publish directory and security
-headers, so the defaults are fine.
+```bash
+gh repo edit billyballo824/bright-harmonics-web --visibility public --accept-visibility-change-consequences
+```
 
-Netlify assigns a random name such as `cheerful-pastry-1a2b3c.netlify.app`.
-Rename it under **Site configuration → Site details → Change site name** to
-`bright-harmonics` so the address becomes
-`https://bright-harmonics.netlify.app`.
+(or: repository → Settings → General → Danger Zone → Change visibility)
 
-### Contact form
+### Enable Pages
 
-After the first successful deploy: **Site configuration → Forms → Form
-notifications → Add notification → Email notification**, recipient
-`management@brightharmonics.com`. The form (`name="contact"`) is detected
-automatically from the HTML.
+Repository → **Settings → Pages → Build and deployment**:
+
+- **Source:** `GitHub Actions`
+
+That's all — the workflow in `.github/workflows/pages.yml` takes over. The first
+run starts on the next push (or via **Actions → Deploy site → Run workflow**).
+
+All links in the site are absolute (`/galerie/`), so the temporary project URL
+`https://billyballo824.github.io/bright-harmonics-web/` will look broken. The
+site becomes fully usable the moment the custom domain resolves — that is the
+next step.
+
+### Form key (Web3Forms)
+
+1. Go to <https://web3forms.com>, enter `management@brightharmonics.com`,
+   submit, and confirm the email you receive.
+2. Copy the **Access Key**.
+3. Paste it into `web/content.py`:
+
+   ```python
+   WEB3FORMS_KEY = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+   ```
+
+4. `python build.py --fast`, then commit and push.
+
+Without a key the form shows a friendly error and points visitors to the email
+address and phone number, so nothing is lost while the key is missing.
 
 ---
 
-## 2. Namecheap (DNS)
+## 2. Domain (Namecheap)
 
 Domain list → `brightharmonics.com` → **Manage** → **Advanced DNS**.
 
@@ -50,54 +62,56 @@ Domain list → `brightharmonics.com` → **Manage** → **Advanced DNS**.
 | A Record | `@` | `192.64.119.239` (parking page) |
 | CNAME Record | `www` | `parkingpage.namecheap.com.` |
 
-### Add
+### Add — GitHub Pages
 
 | Type | Host | Value | TTL |
 | --- | --- | --- | --- |
-| A Record | `@` | `75.2.60.5` | Automatic |
-| CNAME Record | `www` | `bright-harmonics.netlify.app.` | Automatic |
+| A Record | `@` | `185.199.108.153` | Automatic |
+| A Record | `@` | `185.199.109.153` | Automatic |
+| A Record | `@` | `185.199.110.153` | Automatic |
+| A Record | `@` | `185.199.111.153` | Automatic |
+| CNAME Record | `www` | `billyballo824.github.io.` | Automatic |
 
 **Do not touch** the `MX` records (`mx1/mx2.privateemail.com`) or the `TXT` SPF
-record (`v=spf1 include:spf.privateemail.com ~all`) — those keep the mailbox and
-outgoing mail alive. Deleting them breaks email.
+record (`v=spf1 include:spf.privateemail.com ~all`). Those keep
+`management@brightharmonics.com` alive. Deleting them breaks email.
 
-### In Netlify
+### Tell GitHub about the domain
 
-**Domain management → Add a domain** → `brightharmonics.com`, then add
-`www.brightharmonics.com` as an alias. Netlify issues the HTTPS certificate
-automatically once DNS resolves (usually a few minutes, up to a few hours).
+Repository → **Settings → Pages → Custom domain** → `brightharmonics.com` →
+**Save**. The `dist/CNAME` file already contains the domain, so this is just the
+UI confirmation.
 
-Set the primary domain to the version you prefer (`brightharmonics.com` without
-`www` is recommended) and let Netlify redirect the other one.
+Wait for the DNS check to pass (minutes to a few hours), then tick
+**Enforce HTTPS**. GitHub issues the certificate automatically.
 
 ---
 
 ## 3. After launch
 
-- Fill in the highlighted placeholders in `/impressum/` and `/datenschutz/`
-  (street, postcode, city, VAT ID if applicable). They are marked with
-  `class="todo"` in `web/render.py`.
-- Confirm the legal form: the current text assumes a joint project of two
-  private individuals (GbR). If a company or tax number exists, adjust it.
 - Submit `https://brightharmonics.com/sitemap.xml` in Google Search Console.
-- Check the Instagram link and the email address once more.
+- Check the Instagram link, email and phone number once more.
+- The Impressum is filled in (Stammannstraße 32, 22303 Hamburg, tax number
+  43/054/06029). If a VAT ID or a company form is added later, extend the page.
 
 ## Updating the site
 
 Content lives in `web/content.py`. After editing:
 
 ```bash
-python build.py     # regenerates dist/
+python build.py          # rebuilds dist/ (photos, video, audio, HTML)
 git add -A
 git commit -m "Update content"
-git push
+git push                 # GitHub Actions deploys in ~1 minute
 ```
 
-Netlify rebuilds nothing (no build command) and simply publishes the new
-`dist/` — so `dist/` must be committed. Alternatively, upload `dist/` manually
-under **Deploys → Drag and drop**.
+`dist/` must be committed — GitHub Pages publishes the repository as-is.
 
-## Alternative: no GitHub
+## Notes
 
-If connecting GitHub is inconvenient, `dist/` can be dragged onto
-<https://app.netlify.com/drop> — but then every update means a manual upload.
+- GitHub Pages cannot set custom response headers. `dist/_headers` is kept only
+  as documentation; caching is controlled by GitHub (roughly 10 minutes for
+  HTML, longer for assets). If per-file caching ever matters, a CDN in front of
+  the domain is the only lever.
+- No server-side code runs, so the form, the `mailto:` links and the media
+  players are the only interactive parts.

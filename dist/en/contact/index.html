@@ -75,10 +75,13 @@
 
 <section class="contact">
   <div class="wrap contact-grid">
-    <form class="contact-form reveal" name="contact" method="POST" data-netlify="true"
-          netlify-honeypot="bot-field" action="/en/contact/" data-form>
-      <input type="hidden" name="form-name" value="contact">
-      <p class="honeypot"><label>Do not fill: <input name="bot-field"></label></p>
+    <form class="contact-form reveal" method="POST" action="https://api.web3forms.com/submit"
+          data-form data-success="Thank you for your message. We’ll be in touch shortly." data-error="The message could not be sent. Please email management@brightharmonics.com or call +49 176 80300631.">
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="subject" value="Anfrage über brightharmonics.com — Contact">
+      <input type="hidden" name="from_name" value="Bright Harmonics Website">
+      <input type="hidden" name="redirect" value="https://brightharmonics.com/en/contact/">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
 
       <div class="field-row">
         <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
@@ -95,18 +98,19 @@
       <label class="field"><span>Your message</span><textarea name="message" rows="5" required></textarea></label>
       <label class="check"><input type="checkbox" name="consent" required><span>I agree that my details may be stored to process my enquiry. Details in the <a href="/en/privacy/">privacy policy</a>.</span></label>
       <button class="btn btn-solid" type="submit">Send enquiry <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <p class="form-note" data-form-note tabindex="-1" hidden>Thank you for your message. We’ll be in touch shortly.</p>
+      <p class="form-note" data-form-note tabindex="-1" hidden></p>
     </form>
 
     <aside class="contact-aside reveal">
       <div class="aside-block">
         <p class="eyebrow">Direct</p>
         <a class="aside-link" href="mailto:management@brightharmonics.com"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.6 6.4L12 13l8.4-6.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>management@brightharmonics.com</span></a>
+        <a class="aside-link" href="tel:+4917680300631"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><path d="M6.6 3.5h2.6l1.4 3.9-1.9 1.4a12.4 12.4 0 0 0 6.5 6.5l1.4-1.9 3.9 1.4v2.6a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span>0176 803 00 631</span></a>
         <a class="aside-link" href="https://www.instagram.com/bright_harmonics/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg><span>@bright_harmonics</span></a>
       </div>
       <div class="aside-block">
         <p class="aside-note">Usually a reply within 24 hours.</p>
-        <p class="aside-note muted">For short-notice enquiries, Instagram is the fastest way to reach us.</p>
+        <p class="aside-note muted">For short-notice enquiries, Instagram or a phone call is the fastest way to reach us.</p>
       </div>
     </aside>
   </div>

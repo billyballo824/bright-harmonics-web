@@ -96,52 +96,22 @@ def build_root_files() -> None:
 """,
     )
     write(
+        "CNAME",
+        "brightharmonics.com\n",
+    )
+    write(".nojekyll", "")
+
+    # GitHub Pages cannot set response headers; keep the intent documented.
+    write(
         "_headers",
-        """/*
-  X-Frame-Options: SAMEORIGIN
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-
-/assets/*
-  Cache-Control: public, max-age=604800
-
-/static/*
-  Cache-Control: public, max-age=604800
-
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
+        """# Not read by GitHub Pages. Kept as documentation of the intended headers.
+# (GitHub Pages serves static files without custom response headers.)
 """,
     )
 
 
 def build_repo_files() -> None:
-    """Files Netlify reads from the repository root, not the publish dir."""
-    with open(os.path.join(ROOT, "netlify.toml"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(
-            """[build]
-  publish = "dist"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "SAMEORIGIN"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
-
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/static/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-"""
-        )
+    """Writing the ignore rules used by the repository."""
     with open(os.path.join(ROOT, ".gitignore"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("__pycache__/\n*.pyc\n.DS_Store\nnode_modules/\n.venv/\n")
 

@@ -1,15 +1,2 @@
-/*
-  X-Frame-Options: SAMEORIGIN
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
-
-/assets/*
-  Cache-Control: public, max-age=604800
-
-/static/*
-  Cache-Control: public, max-age=604800
-
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
+# Not read by GitHub Pages. Kept as documentation of the intended headers.
+# (GitHub Pages serves static files without custom response headers.)

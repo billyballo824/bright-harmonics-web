@@ -48,6 +48,11 @@ MAIL = (
     '<rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/>'
     '<path d="M3.6 6.4L12 13l8.4-6.6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
 )
+PHONE = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon">'
+    '<path d="M6.6 3.5h2.6l1.4 3.9-1.9 1.4a12.4 12.4 0 0 0 6.5 6.5l1.4-1.9 3.9 1.4v2.6a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" '
+    'fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+)
 
 
 # --------------------------------------------------------------------------- #
@@ -699,10 +704,13 @@ def page_contact(media: dict, lang: str) -> str:
 
 <section class="contact">
   <div class="wrap contact-grid">
-    <form class="contact-form reveal" name="contact" method="POST" data-netlify="true"
-          netlify-honeypot="bot-field" action="{url_for("contact", lang)}" data-form>
-      <input type="hidden" name="form-name" value="contact">
-      <p class="honeypot"><label>Do not fill: <input name="bot-field"></label></p>
+    <form class="contact-form reveal" method="POST" action="https://api.web3forms.com/submit"
+          data-form data-success="{escape(f["success"])}" data-error="{escape(f["error"])}">
+      <input type="hidden" name="access_key" value="{content.WEB3FORMS_KEY}">
+      <input type="hidden" name="subject" value="Anfrage über brightharmonics.com — {k["eyebrow"]}">
+      <input type="hidden" name="from_name" value="Bright Harmonics Website">
+      <input type="hidden" name="redirect" value="{absolute(url_for("contact", lang))}">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
 
       <div class="field-row">
         <label class="field"><span>{f["name"]}</span><input type="text" name="name" autocomplete="name" required></label>
@@ -719,13 +727,14 @@ def page_contact(media: dict, lang: str) -> str:
       <label class="field"><span>{f["message"]}</span><textarea name="message" rows="5" required></textarea></label>
       <label class="check"><input type="checkbox" name="consent" required><span>{consent}</span></label>
       <button class="btn btn-solid" type="submit">{f["submit"]} {ARROW}</button>
-      <p class="form-note" data-form-note tabindex="-1" hidden>{f["success"]}</p>
+      <p class="form-note" data-form-note tabindex="-1" hidden></p>
     </form>
 
     <aside class="contact-aside reveal">
       <div class="aside-block">
         <p class="eyebrow">{k["direct_title"]}</p>
         <a class="aside-link" href="mailto:{SITE["email"]}">{MAIL}<span>{SITE["email"]}</span></a>
+        <a class="aside-link" href="tel:{SITE["phone_href"]}">{PHONE}<span>{SITE["phone"]}</span></a>
         <a class="aside-link" href="{SITE["instagram"]}" target="_blank" rel="noopener">{INSTAGRAM}<span>{SITE["instagram_handle"]}</span></a>
       </div>
       <div class="aside-block">
@@ -754,14 +763,14 @@ def page_imprint(media: dict, lang: str) -> str:
 <div class="legal-body">
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>Bright Harmonics<br>Deniz Tiziana Eigen &amp; Antonio De Rosis<br>
-  <span class="todo">[Straße und Hausnummer]</span><br>
-  <span class="todo">[PLZ und Ort]</span><br>Deutschland</p>
+  {SITE["street"]}<br>{SITE["city"]}<br>{SITE["country"]}</p>
   <h2>Kontakt</h2>
-  <p>E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
-  <h2>Umsatzsteuer-ID</h2>
-  <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a UStG: <span class="todo">[falls vorhanden]</span></p>
+  <p>Telefon: <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a><br>
+  E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
+  <h2>Steuernummer</h2>
+  <p>Steuernummer: {SITE["tax_id"]}</p>
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <p>Deniz Tiziana Eigen &amp; Antonio De Rosis<br><span class="todo">[Anschrift wie oben]</span></p>
+  <p>Deniz Tiziana Eigen &amp; Antonio De Rosis<br>{SITE["street"]}, {SITE["city"]}</p>
   <h2>Streitschlichtung</h2>
   <p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
   <h2>Haftung für Inhalte</h2>
@@ -779,14 +788,14 @@ def page_imprint(media: dict, lang: str) -> str:
 <div class="legal-body">
   <h2>Provider information</h2>
   <p>Bright Harmonics<br>Deniz Tiziana Eigen &amp; Antonio De Rosis<br>
-  <span class="todo">[Street and number]</span><br>
-  <span class="todo">[Postcode and city]</span><br>Germany</p>
+  Stammannstrasse 32<br>22303 Hamburg<br>Germany</p>
   <h2>Contact</h2>
-  <p>Email: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
-  <h2>VAT ID</h2>
-  <p>VAT identification number pursuant to § 27a UStG: <span class="todo">[if applicable]</span></p>
+  <p>Phone: <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a><br>
+  Email: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
+  <h2>Tax number</h2>
+  <p>Tax number: {SITE["tax_id"]}</p>
   <h2>Responsible for content</h2>
-  <p>Deniz Tiziana Eigen &amp; Antonio De Rosis<br><span class="todo">[address as above]</span></p>
+  <p>Deniz Tiziana Eigen &amp; Antonio De Rosis<br>Stammannstrasse 32, 22303 Hamburg</p>
   <h2>Online dispute resolution</h2>
   <p>We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.</p>
   <h2>Liability for content</h2>
@@ -812,22 +821,22 @@ def page_privacy(media: dict, lang: str) -> str:
 <p class="legal-sub">{t["privacy_updated"]}</p>
 <div class="legal-body">
   <h2>1. Verantwortlicher</h2>
-  <p>Bright Harmonics, Deniz Tiziana Eigen &amp; Antonio De Rosis, <span class="todo">[Anschrift]</span>, E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+  <p>Bright Harmonics, Deniz Tiziana Eigen &amp; Antonio De Rosis, {SITE["street"]}, {SITE["city"]}, E-Mail: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>, Telefon: <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>.</p>
 
   <h2>2. Grundsätze</h2>
   <p>Wir verarbeiten personenbezogene Daten nur, soweit dies für die Bereitstellung einer funktionsfähigen Website sowie unserer Inhalte und Leistungen erforderlich ist. Diese Website setzt keine Analyse- oder Marketing-Cookies ein und bindet keine Social-Media-Plugins ein.</p>
 
   <h2>3. Hosting</h2>
-  <p>Diese Website wird bei Netlify gehostet (Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA). Beim Aufruf der Website verarbeitet Netlify technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, Browsertyp) in Server-Logfiles. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO). Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung. Netlify ist unter dem EU-US Data Privacy Framework zertifiziert.</p>
+  <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (ein Unternehmen der Microsoft-Gruppe). Beim Aufruf der Website verarbeitet GitHub technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Datei, Browsertyp, Referrer) in Server-Logfiles. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb der Website (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist unter dem EU-US Data Privacy Framework zertifiziert; Grundlage der Übermittlung sind die Standardvertragsklauseln der EU-Kommission.</p>
 
   <h2>4. Kontaktformular</h2>
-  <p>Wenn ihr uns über das Kontaktformular schreibt, werden die von euch angegebenen Daten (Name, E-Mail-Adresse, optional Telefon, Anlass, Datum, Ort und Nachricht) an uns übermittelt und zum Zweck der Bearbeitung eurer Anfrage gespeichert. Das Formular wird technisch über Netlify Forms verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten löschen wir, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+  <p>Wenn ihr uns über das Kontaktformular schreibt, werden die von euch angegebenen Daten (Name, E-Mail-Adresse, optional Telefon, Anlass, Datum, Ort und Nachricht) an uns übermittelt und zum Zweck der Bearbeitung eurer Anfrage gespeichert. Für die technische Zustellung nutzen wir den Formulardienst Web3Forms (web3forms.com); die Angaben werden dabei über dessen Server geleitet und per E-Mail an uns weitergegeben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Die Daten löschen wir, sobald sie für die Bearbeitung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 
-  <h2>5. Kontakt per E-Mail</h2>
-  <p>Bei einer Kontaktaufnahme per E-Mail werden die übermittelten Daten zum Zweck der Bearbeitung der Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).</p>
+  <h2>5. Kontakt per E-Mail und Telefon</h2>
+  <p>Bei einer Kontaktaufnahme per E-Mail oder Telefon werden die übermittelten Daten zum Zweck der Bearbeitung der Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).</p>
 
   <h2>6. Schriftarten und Medien</h2>
-  <p>Schriftarten, Bilder und Videos werden von unserem eigenen Server bzw. von Netlify ausgeliefert. Es findet keine Verbindung zu Google Fonts oder vergleichbaren Diensten statt.</p>
+  <p>Schriftarten, Bilder und Videos werden von unserem eigenen Server bzw. von GitHub Pages ausgeliefert. Es findet keine Verbindung zu Google Fonts oder vergleichbaren Diensten statt.</p>
 
   <h2>7. Instagram</h2>
   <p>Auf dieser Website befinden sich lediglich Links zu unserem Instagram-Profil. Beim Anklicken eines Links werdet ihr zu Instagram weitergeleitet; erst ab diesem Zeitpunkt gelten die Datenschutzbestimmungen von Meta. Es sind keine Instagram-Plugins eingebettet.</p>
@@ -848,22 +857,22 @@ def page_privacy(media: dict, lang: str) -> str:
 <p class="legal-sub">{t["privacy_updated"]}</p>
 <div class="legal-body">
   <h2>1. Controller</h2>
-  <p>Bright Harmonics, Deniz Tiziana Eigen &amp; Antonio De Rosis, <span class="todo">[address]</span>, email: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+  <p>Bright Harmonics, Deniz Tiziana Eigen &amp; Antonio De Rosis, Stammannstrasse 32, 22303 Hamburg, Germany, email: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>, phone: <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>.</p>
 
   <h2>2. Principles</h2>
   <p>We process personal data only to the extent necessary to provide a functional website and our content and services. This website sets no analytics or marketing cookies and embeds no social media plugins.</p>
 
   <h2>3. Hosting</h2>
-  <p>This website is hosted by Netlify (Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA). When you visit the site, Netlify processes technically necessary connection data (e.g. IP address, date and time of access, page requested, browser type) in server logs. The legal basis is our legitimate interest in secure and stable operation (Art. 6(1)(f) GDPR). A data processing agreement is in place with Netlify. Netlify is certified under the EU-US Data Privacy Framework.</p>
+  <p>This website is served via GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (a Microsoft company). When you visit the site, GitHub processes technically necessary connection data (e.g. IP address, date and time of access, file requested, browser type, referrer) in server logs. The legal basis is our legitimate interest in secure and stable operation (Art. 6(1)(f) GDPR). GitHub is certified under the EU-US Data Privacy Framework; transfers are based on the European Commission’s standard contractual clauses.</p>
 
   <h2>4. Contact form</h2>
-  <p>If you write to us via the contact form, the data you provide (name, email address, optional phone, occasion, date, place and message) is transmitted to us and stored to process your enquiry. The form is processed technically via Netlify Forms. The legal basis is Art. 6(1)(b) GDPR (pre-contractual measures) and Art. 6(1)(f) GDPR (legitimate interest in responding to enquiries). We delete the data once it is no longer required and no statutory retention obligations apply.</p>
+  <p>If you write to us via the contact form, the data you provide (name, email address, optional phone, occasion, date, place and message) is transmitted to us and stored to process your enquiry. For technical delivery we use the form service Web3Forms (web3forms.com); the details are routed through its servers and forwarded to us by email. The legal basis is Art. 6(1)(b) GDPR (pre-contractual measures) and Art. 6(1)(f) GDPR (legitimate interest in responding to enquiries). We delete the data once it is no longer required and no statutory retention obligations apply.</p>
 
-  <h2>5. Contact by email</h2>
-  <p>If you contact us by email, the data transmitted is stored to process the enquiry (Art. 6(1)(b) or (f) GDPR).</p>
+  <h2>5. Contact by email and phone</h2>
+  <p>If you contact us by email or phone, the data transmitted is stored to process the enquiry (Art. 6(1)(b) or (f) GDPR).</p>
 
   <h2>6. Fonts and media</h2>
-  <p>Fonts, images and videos are served from our own server or by Netlify. No connection is made to Google Fonts or comparable services.</p>
+  <p>Fonts, images and videos are served from our own server or by GitHub Pages. No connection is made to Google Fonts or comparable services.</p>
 
   <h2>7. Instagram</h2>
   <p>This website only contains links to our Instagram profile. When you click a link you are redirected to Instagram; from that point Meta’s privacy policy applies. No Instagram plugins are embedded.</p>

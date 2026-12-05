@@ -303,35 +303,53 @@
   });
 
   /* ---------------------------------------------------------------------
-     Contact form (Netlify Forms with graceful fallback)
+     Contact form (Web3Forms)
      --------------------------------------------------------------------- */
   var form = doc.querySelector("[data-form]");
   if (form) {
+    var note = form.querySelector("[data-form-note]");
+    var button = form.querySelector('button[type="submit"]');
+    var key = form.querySelector('input[name="access_key"]');
+
+    function say(text, ok) {
+      if (!note) return;
+      note.textContent = text;
+      note.hidden = false;
+      note.style.borderLeftColor = ok ? "" : "#b2463b";
+      note.focus();
+    }
+
     form.addEventListener("submit", function (e) {
-      var note = form.querySelector("[data-form-note]");
-      if (!("fetch" in window) || !window.URLSearchParams) return; // native POST
+      if (!("fetch" in window) || !window.FormData) return; // native POST fallback
+
+      if (!key || !key.value) {
+        e.preventDefault();
+        say(form.dataset.error, false);
+        return;
+      }
+
       e.preventDefault();
+      var payload = {};
+      new FormData(form).forEach(function (value, name) {
+        if (name !== "botcheck") payload[name] = value;
+      });
 
-      var data = new URLSearchParams(new FormData(form)).toString();
-      var button = form.querySelector('button[type="submit"]');
       if (button) { button.disabled = true; button.style.opacity = "0.6"; }
+      if (note) note.hidden = true;
 
-      fetch("/", {
+      fetch(form.action, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: data
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (!json.success) throw new Error(json.message || "send failed");
           form.reset();
-          if (note) { note.hidden = false; note.focus(); }
+          say(form.dataset.success, true);
         })
         .catch(function () {
-          if (note) {
-            note.hidden = false;
-            note.textContent =
-              "Die Nachricht konnte nicht gesendet werden. Bitte schreibt uns direkt an management@brightharmonics.com.";
-          }
+          say(form.dataset.error, false);
         })
         .finally(function () {
           if (button) { button.disabled = false; button.style.opacity = ""; }

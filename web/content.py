@@ -13,11 +13,22 @@ SITE = {
     "name": "Bright Harmonics",
     "claim": "Live Music. Distinctive Moments.",
     "email": "management@brightharmonics.com",
+    "phone": "0176 803 00 631",
+    "phone_href": "+4917680300631",
     "instagram": "https://www.instagram.com/bright_harmonics/",
     "instagram_handle": "@bright_harmonics",
     "base_url": "https://brightharmonics.com",
     "region": "Hamburg & Norddeutschland",
+    "street": "Stammannstraße 32",
+    "city": "22303 Hamburg",
+    "country": "Deutschland",
+    "tax_id": "43/054/06029",
 }
+
+# Web3Forms access key for the contact form. Create one (free) at
+# https://web3forms.com by entering management@brightharmonics.com —
+# the key arrives by email and is safe to publish here.
+WEB3FORMS_KEY = ""
 
 # --------------------------------------------------------------------------- #
 # Navigation
@@ -423,12 +434,14 @@ COPY["de"] = {
             "consent": "Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der Datenschutzerklärung.",
             "submit": "Anfrage senden",
             "success": "Danke für eure Nachricht. Wir melden uns in Kürze.",
+            "error": "Die Nachricht konnte nicht gesendet werden. Bitte schreibt uns direkt an management@brightharmonics.com oder ruft an: 0176 803 00 631.",
             "required": "Pflichtfeld",
         },
         "direct_title": "Direkt",
         "email_label": "E-Mail",
+        "phone_label": "Telefon",
         "ig_label": "Instagram",
-        "note": "Für kurzfristige Anfragen erreicht ihr uns am schnellsten per Instagram.",
+        "note": "Für kurzfristige Anfragen erreicht ihr uns am schnellsten per Instagram oder Telefon.",
         "response": "Antwort in der Regel innerhalb von 24 Stunden.",
     },
 
@@ -443,7 +456,7 @@ COPY["de"] = {
 
     "legal": {
         "imprint_title": "Impressum",
-        "imprint_updated": "Angaben gemäß § 5 DDG",
+        "imprint_updated": "Stand: Dezember 2026",
         "privacy_title": "Datenschutzerklärung",
         "privacy_updated": "Stand: Dezember 2026",
     },
@@ -659,12 +672,14 @@ COPY["en"] = {
             "consent": "I agree that my details may be stored to process my enquiry. Details in the privacy policy.",
             "submit": "Send enquiry",
             "success": "Thank you for your message. We’ll be in touch shortly.",
+            "error": "The message could not be sent. Please email management@brightharmonics.com or call +49 176 80300631.",
             "required": "Required",
         },
         "direct_title": "Direct",
         "email_label": "Email",
+        "phone_label": "Phone",
         "ig_label": "Instagram",
-        "note": "For short-notice enquiries, Instagram is the fastest way to reach us.",
+        "note": "For short-notice enquiries, Instagram or a phone call is the fastest way to reach us.",
         "response": "Usually a reply within 24 hours.",
     },
 
@@ -679,7 +694,7 @@ COPY["en"] = {
 
     "legal": {
         "imprint_title": "Imprint",
-        "imprint_updated": "Information pursuant to § 5 DDG (German Digital Services Act)",
+        "imprint_updated": "Last updated: December 2026",
         "privacy_title": "Privacy policy",
         "privacy_updated": "Last updated: December 2026",
     },
