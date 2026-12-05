@@ -131,12 +131,12 @@ IMAGES = [
         },
     },
     {
-        "slug": "winefest-2",
-        "src": IMG_D + r"\Wine Festival Barmsted 2026\M50\JPEGs\winefest26_(4).JPG",
-        "cat": "live",
+        "slug": "rehearsal-grey",
+        "src": IMG_D + r"\Rehearsals\07 June 2026\Photos & Videos\Edited\reh_07.06 (93)-grey.png",
+        "cat": "rehearsal",
         "alt": {
-            "de": "Live auf dem Weinfest Barmstedt",
-            "en": "Live at the Barmstedt wine festival",
+            "de": "Tiziana und Antonio bei der Probe, in Schwarzweiß",
+            "en": "Tiziana and Antonio at rehearsal, in black and white",
         },
     },
     {
