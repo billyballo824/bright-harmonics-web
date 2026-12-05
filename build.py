@@ -105,10 +105,10 @@ def build_root_files() -> None:
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /static/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=604800
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
@@ -134,12 +134,12 @@ def build_repo_files() -> None:
 [[headers]]
   for = "/assets/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800"
 
 [[headers]]
   for = "/static/*"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800"
 """
         )
     with open(os.path.join(ROOT, ".gitignore"), "w", encoding="utf-8", newline="\n") as fh:
