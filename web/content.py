@@ -68,15 +68,6 @@ IMG_D = r"D:\Music\Bright Harmonics"
 
 IMAGES = [
     {
-        "slug": "live-duo",
-        "src": IMG + r"\Bright Harmonics_Live_Foto_Privat.jpg",
-        "cat": "live",
-        "alt": {
-            "de": "Tiziana und Antonio von Bright Harmonics live auf der Bühne",
-            "en": "Tiziana and Antonio of Bright Harmonics performing live",
-        },
-    },
-    {
         "slug": "studio-duo",
         "src": IMG + r"\Bright Harmonics_Studio_Foto_Privat.jpg",
         "cat": "studio",
@@ -146,6 +137,15 @@ IMAGES = [
         "alt": {
             "de": "Live auf dem Weinfest Barmstedt",
             "en": "Live at the Barmstedt wine festival",
+        },
+    },
+    {
+        "slug": "live-duo",
+        "src": IMG + r"\Bright Harmonics_Live_Foto_Privat.jpg",
+        "cat": "live",
+        "alt": {
+            "de": "Tiziana und Antonio von Bright Harmonics live auf der Bühne",
+            "en": "Tiziana and Antonio of Bright Harmonics performing live",
         },
     },
 ]
