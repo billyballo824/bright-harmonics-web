@@ -297,7 +297,7 @@ COPY["de"] = {
         {
             "title": "Hochzeiten",
             "text": "Von der Trauung bis zur ersten Tanzrunde — der musikalische rote Faden für euren Tag.",
-            "img": "winefest-1",
+            "img": "rehearsal-grey",
         },
         {
             "title": "Private Feiern",
@@ -350,7 +350,7 @@ COPY["de"] = {
                     "Begleitung des ersten Tanzes",
                     "Absprache mit Trauredner:in und Location",
                 ],
-                "img": "winefest-1",
+                "img": "rehearsal-grey",
             },
             {
                 "title": "Private Feiern",
@@ -535,7 +535,7 @@ COPY["en"] = {
         {
             "title": "Weddings",
             "text": "From the ceremony to the first dance — a musical thread running through your day.",
-            "img": "winefest-1",
+            "img": "rehearsal-grey",
         },
         {
             "title": "Private celebrations",
@@ -588,7 +588,7 @@ COPY["en"] = {
                     "Accompaniment for the first dance",
                     "Coordination with celebrant and venue",
                 ],
-                "img": "winefest-1",
+                "img": "rehearsal-grey",
             },
             {
                 "title": "Private celebrations",
