@@ -204,22 +204,37 @@ def process_videos() -> dict:
         else:
             ss, t = [], []
 
+        src_info = _probe(entry["src"])
+        portrait = src_info["height"] > src_info["width"]
+
         if not _newer(entry["src"], dst):
-            _ff([
-                *ss, "-i", entry["src"], *t,
-                "-vf", "scale=-2:720",
+            args = [*ss, "-i", entry["src"], *t]
+            if portrait:
+                # Vertical clip: keep the whole frame, fill the 16:9 card with
+                # a blurred, enlarged copy of itself instead of cropping faces.
+                args += [
+                    "-filter_complex",
+                    "split=2[bg][fg];"
+                    "[bg]scale=1280:720:force_original_aspect_ratio=increase,"
+                    "crop=1280:720,gblur=sigma=30[bg2];"
+                    "[fg]scale=-2:720[fg2];"
+                    "[bg2][fg2]overlay=(W-w)/2:(H-h)/2,setsar=1[out]",
+                    "-map", "[out]", "-map", "0:a:0?",
+                ]
+            else:
+                args += ["-vf", "scale=-2:720"]
+            args += [
                 "-c:v", "libx264", "-preset", "medium", "-crf", "26",
                 "-profile:v", "high", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "128k", "-ac", "2",
                 "-movflags", "+faststart",
                 dst,
-            ])
+            ]
+            _ff(args)
         if not _newer(entry["src"], poster):
             at = entry.get("poster_at", 3)
-            if entry.get("start"):
-                at += entry["start"]
-            _ff(["-ss", str(at), "-i", entry["src"], "-frames:v", "1",
-                 "-vf", "scale=-2:720", "-q:v", "3", poster])
+            _ff(["-ss", str(at), "-i", dst, "-frames:v", "1",
+                 "-q:v", "3", poster])
 
         info = _probe(dst)
         result[slug] = {

@@ -131,12 +131,12 @@ IMAGES = [
         },
     },
     {
-        "slug": "rehearsal-grey",
-        "src": IMG_D + r"\Rehearsals\07 June 2026\Photos & Videos\Edited\reh_07.06 (93)-grey.png",
+        "slug": "bei-der-probe",
+        "src": IMG + r"\bei der probe.png",
         "cat": "rehearsal",
         "alt": {
-            "de": "Tiziana und Antonio bei der Probe, in Schwarzweiß",
-            "en": "Tiziana and Antonio at rehearsal, in black and white",
+            "de": "Tiziana und Antonio bei der Probe",
+            "en": "Tiziana and Antonio at rehearsal",
         },
     },
     {
@@ -196,6 +196,24 @@ VIDEOS = [
         "poster_at": 5,
         "title": "Photograph",
         "meta": {"de": "Live · Weinfest Barmstedt 2026", "en": "Live · Barmstedt wine festival 2026"},
+    },
+    {
+        "slug": "te-amo",
+        "src": IMG_D + r"\Rehearsals\12 Oct 2026\Edited\Te amo.mp4",
+        "start": 30,
+        "duration": 30,
+        "poster_at": 12,
+        "title": "Te Amo",
+        "meta": {"de": "Probe · Oktober 2026", "en": "Rehearsal · October 2026"},
+    },
+    {
+        "slug": "a-thousand-years",
+        "src": IMG_D + r"\Rehearsals\07 June 2026\Photos & Videos\Videos\Final Cuts\A thousands years_1.mp4",
+        "start": None,
+        "duration": None,
+        "poster_at": 12,
+        "title": "A Thousand Years",
+        "meta": {"de": "Probe · Juni 2026", "en": "Rehearsal · June 2026"},
     },
 ]
 
@@ -297,7 +315,7 @@ COPY["de"] = {
         {
             "title": "Hochzeiten",
             "text": "Von der Trauung bis zur ersten Tanzrunde — der musikalische rote Faden für euren Tag.",
-            "img": "rehearsal-grey",
+            "img": "bei-der-probe",
         },
         {
             "title": "Private Feiern",
@@ -350,7 +368,7 @@ COPY["de"] = {
                     "Begleitung des ersten Tanzes",
                     "Absprache mit Trauredner:in und Location",
                 ],
-                "img": "rehearsal-grey",
+                "img": "bei-der-probe",
             },
             {
                 "title": "Private Feiern",
@@ -535,7 +553,7 @@ COPY["en"] = {
         {
             "title": "Weddings",
             "text": "From the ceremony to the first dance — a musical thread running through your day.",
-            "img": "rehearsal-grey",
+            "img": "bei-der-probe",
         },
         {
             "title": "Private celebrations",
@@ -588,7 +606,7 @@ COPY["en"] = {
                     "Accompaniment for the first dance",
                     "Coordination with celebrant and venue",
                 ],
-                "img": "rehearsal-grey",
+                "img": "bei-der-probe",
             },
             {
                 "title": "Private celebrations",

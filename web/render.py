@@ -397,7 +397,7 @@ def page_home(media: dict, lang: str) -> str:
         for item in c["services_teaser"]
     )
 
-    gallery_slugs = ["winefest-1", "rehearsal-2", "studio-duo", "live-duo", "rehearsal-1", "rehearsal-grey"]
+    gallery_slugs = ["winefest-1", "rehearsal-2", "studio-duo", "live-duo", "rehearsal-1", "bei-der-probe"]
     strip = "".join(
         f'<a class="strip-item reveal" href="{url_for("gallery", lang)}">{picture(media, slug, lang, "(max-width: 760px) 50vw, 25vw")}</a>'
         for slug in gallery_slugs
