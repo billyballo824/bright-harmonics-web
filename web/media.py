@@ -80,7 +80,7 @@ def _process_image(entry: dict) -> dict:
     im = im.convert("RGB")
     # Portrait shots are tall; cap at 1600 on the long edge to keep files sane.
     max_w = max(WIDTHS)
-    widths = [w for w in WIDTHS if w <= max_w]
+    widths = sorted({w for w in WIDTHS if w <= im.width} | {im.width})
     variants = []
     for w in widths:
         if w > im.width:
