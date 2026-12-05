@@ -45,6 +45,7 @@ def build_pages(media_data: dict) -> int:
             else:
                 write(os.path.join(path.strip("/"), "index.html"), html)
             count += 1
+    write("404.html", render.not_found(media_data))
     return count
 
 

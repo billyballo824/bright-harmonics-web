@@ -302,6 +302,38 @@ def shell(lang: str, page: str, media: dict, body: str, preload_slug: str | None
     )
 
 
+def not_found(media: dict) -> str:
+    """Static 404 served by GitHub Pages for unknown paths (no canonical, noindex)."""
+    return f'''<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden — Bright Harmonics</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#faf7f4">
+<link rel="icon" href="/assets/favicon/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="page-home lang-de">
+{header("de", "home")}
+<main id="main">
+<section class="page-hero">
+  <div class="wrap page-hero-inner reveal">
+    <p class="eyebrow">404</p>
+    <h1 class="page-title">Diese Seite gibt es nicht.</h1>
+    <p class="page-lede">Vielleicht wurde sie verschoben. Zurück zur <a href="/">Startseite</a> — or go to the <a href="/en/">English home page</a>.</p>
+    <p><a class="btn btn-solid" href="/">Zur Startseite {ARROW}</a></p>
+  </div>
+</section>
+</main>
+{footer("de")}
+<script src="/static/js/main.js" defer></script>
+</body>
+</html>'''
+
+
 def lightbox() -> str:
     return '''
 <div class="lightbox" data-lightbox hidden>
