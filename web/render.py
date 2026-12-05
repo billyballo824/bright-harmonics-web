@@ -100,6 +100,30 @@ def bg_style(media: dict, slug: str) -> str:
 # Shell
 # --------------------------------------------------------------------------- #
 
+def srcset(media: dict, slug: str) -> str:
+    return ", ".join(
+        "/assets/img/%s-%d.webp %dw" % (slug, v["w"], v["w"])
+        for v in media["images"][slug]["variants"]
+    )
+
+
+def hero_picture(media: dict, lang: str, desktop_slug: str, mobile_slug: str) -> str:
+    """Hero art direction: portrait crop on phones, landscape on wider screens."""
+    desk = media["images"][desktop_slug]
+    mob = media["images"][mobile_slug]
+    big = desk["variants"][-1]
+    return (
+        "<picture>"
+        f'<source media="(max-width: 700px)" srcset="{srcset(media, mobile_slug)}" '
+        f'sizes="100vw" width="{mob["variants"][-1]["w"]}" height="{mob["variants"][-1]["h"]}">'
+        f'<img class="hero-img" src="/assets/img/{desktop_slug}-{big["w"]}.webp" '
+        f'srcset="{srcset(media, desktop_slug)}" sizes="100vw" '
+        f'width="{big["w"]}" height="{big["h"]}" '
+        f'alt="{escape(desk["alt"][lang])}" loading="eager" decoding="async" fetchpriority="high">'
+        "</picture>"
+    )
+
+
 def head(lang: str, page: str, media: dict, preload_slug: str | None = None) -> str:
     copy = content.COPY[lang]
     meta = copy["meta"][page]
@@ -127,14 +151,18 @@ def head(lang: str, page: str, media: dict, preload_slug: str | None = None) -> 
     if preload_slug:
         img = media["images"][preload_slug]
         v = img["variants"][-1]
-        srcset = ", ".join(
-            "/assets/img/%s-%d.webp %dw" % (preload_slug, x["w"], x["w"])
-            for x in img["variants"]
-        )
         links.append(
             f'<link rel="preload" as="image" href="/assets/img/{preload_slug}-{v["w"]}.webp" '
-            f'imagesrcset="{srcset}" imagesizes="100vw" fetchpriority="high">'
+            f'imagesrcset="{srcset(media, preload_slug)}" imagesizes="100vw" fetchpriority="high">'
         )
+        if preload_slug == content.HERO_SLUG:
+            mob = media["images"][content.HERO_MOBILE_SLUG]
+            mv = mob["variants"][-1]
+            links.append(
+                f'<link rel="preload" as="image" href="/assets/img/{content.HERO_MOBILE_SLUG}-{mv["w"]}.webp" '
+                f'imagesrcset="{srcset(media, content.HERO_MOBILE_SLUG)}" imagesizes="100vw" '
+                f'media="(max-width: 700px)" fetchpriority="high">'
+            )
 
     jsonld = f'''<script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"MusicGroup","name":"Bright Harmonics",
@@ -352,7 +380,7 @@ def page_home(media: dict, lang: str) -> str:
 
     body = f'''
 <section class="hero" aria-label="Bright Harmonics">
-  <div class="hero-media">{picture(media, content.HERO_SLUG, lang, "100vw", cls="hero-img", loading="eager", priority=True)}</div>
+  <div class="hero-media">{hero_picture(media, lang, content.HERO_SLUG, content.HERO_MOBILE_SLUG)}</div>
   <div class="hero-veil"></div>
   <div class="wrap hero-inner">
     <p class="hero-kicker">{hero["kicker"]}</p>
@@ -808,7 +836,7 @@ def page_privacy(media: dict, lang: str) -> str:
   <p>Ihr habt das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Eine erteilte Einwilligung könnt ihr jederzeit widerrufen. Wendet euch dazu an <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
 
   <h2>9. Beschwerderecht</h2>
-  <p>Ihr habt das Recht, euch bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. beim Unabhängigen Landeszentrum für Datenschutz Schleswig-Holstein oder der für euren Wohnsitz zuständigen Behörde.</p>
+  <p>Ihr habt das Recht, euch bei einer Datenschutz-Aufsichtsbehörde zu beschweren — insbesondere bei der Behörde, die für euren Wohnsitz oder für unseren Sitz zuständig ist.</p>
 
   <h2>10. SSL-Verschlüsselung</h2>
   <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennt ihr daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt.</p>
@@ -844,7 +872,7 @@ def page_privacy(media: dict, lang: str) -> str:
   <p>You have the right to information (Art. 15 GDPR), rectification (Art. 16 GDPR), erasure (Art. 17 GDPR), restriction of processing (Art. 18 GDPR), data portability (Art. 20 GDPR) and objection (Art. 21 GDPR). Consent given may be withdrawn at any time. Please contact <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
 
   <h2>9. Right to complain</h2>
-  <p>You have the right to lodge a complaint with a data protection supervisory authority, for example the Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein or the authority responsible for your place of residence.</p>
+  <p>You have the right to lodge a complaint with a data protection supervisory authority — in particular the authority responsible for your place of residence or for our registered office.</p>
 
   <h2>10. SSL encryption</h2>
   <p>For security reasons this site uses SSL/TLS encryption. You can recognise an encrypted connection by the browser address bar changing from “http://” to “https://”.</p>

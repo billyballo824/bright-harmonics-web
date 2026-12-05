@@ -140,6 +140,7 @@ IMAGES = [
 ]
 
 HERO_SLUG = "live-duo"
+HERO_MOBILE_SLUG = "studio-duo"
 
 # --------------------------------------------------------------------------- #
 # Video & audio
