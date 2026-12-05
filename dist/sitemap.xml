@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://brightharmonics.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/ueber-uns/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/ueber-uns/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/ueber-uns/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/ueber-uns/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/ueber-uns/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/leistungen/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/leistungen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/leistungen/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/leistungen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/leistungen/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/galerie/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/galerie/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/gallery/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/gallery/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/galerie/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/kontakt/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/kontakt/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/kontakt/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/impressum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/imprint/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/impressum/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/imprint/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/impressum/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/imprint/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/impressum/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/datenschutz/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/datenschutz/"/>
+  </url>
+  <url>
+    <loc>https://brightharmonics.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://brightharmonics.com/datenschutz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://brightharmonics.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://brightharmonics.com/datenschutz/"/>
+  </url>
+</urlset>
