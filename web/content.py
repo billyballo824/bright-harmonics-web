@@ -132,7 +132,7 @@ IMAGES = [
     },
     {
         "slug": "bei-der-probe",
-        "src": IMG + r"\bei der probe.png",
+        "src": IMG + r"\bei_der_probe.jpg",
         "cat": "rehearsal",
         "alt": {
             "de": "Tiziana und Antonio bei der Probe",
@@ -334,7 +334,7 @@ COPY["de"] = {
         "title": "Zwei Musiker, ein Gespür für den Moment.",
         "lede": "Bright Harmonics entstand aus der Freude, Musik direkt zu teilen — ohne Umwege, ohne Kulisse, mit Stimme und Gitarre.",
         "p1": "Tiziana und Antonio kennen die Bühne aus ganz verschiedenen Richtungen: klassische Gesangsausbildung, Singer-Songwriter-Konzerte in Los Angeles, Gitarrenstudium in Italien, Rock-, Folk- und Funkbands. Bei Bright Harmonics treffen diese Wege aufeinander.",
-        "p2": "Was uns verbindet, ist dieselbe Idee: Musik soll nicht lauter sein als der Abend, sondern schöner. Deshalb hören wir zu, bevor wir spielen — und stimmen Repertoire, Lautstärke und Ablauf auf euch ab.",
+        "p2": "Was uns verbindet, ist dieselbe Idee: Musik soll nicht lauter sein als der Abend, sondern schön. Deshalb hören wir zu, bevor wir spielen — und stimmen Repertoire, Lautstärke und Ablauf auf euch ab.",
         "members_title": "Die Stimmen",
         "tiziana_role": "Gesang & Songwriting",
         "tiziana_bio": "Tiziana ist Sängerin und Songwriterin. Ihre Reise begann in Hamburg mit klassischem Gesangsunterricht und Chorauftritten, führte über Open-Mic-Abende in Los Angeles — wo sie innerhalb einer Woche einen Auftritt im legendären Pig ’N Whistle in Hollywood erhielt — und mündete in ihre eigene Musik, die auf allen großen Streaming-Plattformen zu hören ist. Bei Bright Harmonics verbindet sie erzählerische Tiefe mit einer Bühnenpräsenz, die sofort Nähe schafft.",
